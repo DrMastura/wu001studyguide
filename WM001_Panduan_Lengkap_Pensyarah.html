@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WM001 Pendidikan Moral — Panduan Lengkap Pensyarah</title>
+<style>
+  :root {
+    --purple-50: #EEEDFE; --purple-100: #CECBF6; --purple-600: #534AB7; --purple-800: #3C3489; --purple-900: #26215C;
+    --teal-50: #E1F5EE; --teal-400: #1D9E75; --teal-600: #0F6E56; --teal-800: #085041;
+    --coral-50: #FAECE7; --coral-600: #993C1D; --coral-800: #712B13;
+    --amber-50: #FAEEDA; --amber-600: #854F0B; --amber-800: #633806;
+    --gray-100: #D3D1C7; --gray-200: #B4B2A9; --gray-500: #5F5E5A; --gray-800: #444441;
+    --bg: #f8f7f4;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5F5E5A;
+    --border: #e0ded6;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+
+  /* PRINT */
+  @media print {
+    .no-print { display: none !important; }
+    .section { page-break-inside: avoid; }
+    body { background: white; font-size: 13px; }
+    .hero { background: #534AB7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* NAV */
+  .topnav { background: var(--purple-900); padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .topnav-inner { max-width: 1100px; margin: auto; display: flex; align-items: center; gap: 0; overflow-x: auto; }
+  .topnav a { color: rgba(255,255,255,0.75); text-decoration: none; padding: 14px 16px; font-size: 13px; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.15s; }
+  .topnav a:hover, .topnav a.active { color: #fff; border-bottom-color: #AFA9EC; }
+  .topnav-brand { color: #fff; font-weight: 700; font-size: 14px; padding: 14px 20px; border-right: 1px solid rgba(255,255,255,0.15); margin-right: 8px; white-space: nowrap; }
+
+  /* LAYOUT */
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* HERO */
+  .hero { background: var(--purple-600); color: white; padding: 2.5rem 2rem; border-radius: var(--radius-lg); margin-bottom: 2rem; }
+  .hero-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #AFA9EC; margin-bottom: 0.5rem; }
+  .hero h1 { font-size: 26px; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.8); }
+  .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.25rem; }
+  .hero-chip { background: rgba(255,255,255,0.15); color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+
+  /* SECTION TITLES */
+  .sec-title { display: flex; align-items: center; gap: 10px; margin: 2rem 0 1rem; }
+  .sec-title-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .sec-title h2 { font-size: 19px; font-weight: 700; color: var(--text); }
+
+  /* CARDS */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 1rem; }
+  .card-head { display: flex; align-items: center; gap: 12px; padding: 1rem 1.25rem; cursor: pointer; user-select: none; }
+  .card-head:hover { background: #fafaf8; }
+  .card-num { width: 32px; height: 32px; border-radius: 50%; background: var(--purple-50); color: var(--purple-600); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .card-title { flex: 1; font-size: 15px; font-weight: 600; color: var(--text); }
+  .card-meta { font-size: 12px; color: var(--text-muted); }
+  .card-chev { font-size: 18px; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+  .card.open .card-chev { transform: rotate(180deg); }
+  .card-body { display: none; border-top: 1px solid var(--border); }
+  .card.open .card-body { display: block; }
+
+  /* TUGASAN CONTENT */
+  .tugasan-text { padding: 1.25rem 1.5rem; font-size: 15px; color: var(--text); line-height: 1.8; background: var(--purple-50); }
+  .tugasan-text strong { color: var(--purple-800); }
+
+  /* GUIDELINE */
+  .guide-section { padding: 1.25rem 1.5rem; }
+  .guide-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--purple-600); margin: 1rem 0 0.5rem; }
+  .guide-label:first-child { margin-top: 0; }
+  .slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-bottom: 0.75rem; }
+  .slide-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.85rem; }
+  .slide-box-t { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .slide-box-s { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+  .tip-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 7px; font-size: 14px; line-height: 1.6; }
+  .tip-icon { flex-shrink: 0; margin-top: 3px; font-size: 16px; }
+  .check { color: var(--teal-400); }
+  .cross { color: #E24B4A; }
+  .highlight { background: var(--teal-50); border-left: 3px solid var(--teal-400); border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; margin: 0.75rem 0; font-size: 14px; color: var(--teal-800); line-height: 1.6; }
+  .format-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0.5rem 0 1rem; }
+  .fchip { background: var(--purple-50); color: var(--purple-800); font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 12px; }
+
+  /* KBAT */
+  .kbat-section { padding: 0; }
+  .kbat-item { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); }
+  .kbat-item:last-child { border-bottom: none; }
+  .kbat-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
+  .level-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; margin-top: 3px; }
+  .lv-a { background: var(--purple-50); color: var(--purple-800); }
+  .lv-n { background: var(--teal-50); color: var(--teal-800); }
+  .lv-c { background: var(--coral-50); color: var(--coral-800); }
+  .kbat-q { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.6; }
+
+  /* SKEMA */
+  .skema-wrap { padding: 1rem 1.5rem; }
+  .skema-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 0.75rem; }
+  .skema-box-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
+  .skema-row { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 5px; }
+  .skema-row:last-child { margin-bottom: 0; }
+  .skema-dot { color: var(--teal-400); flex-shrink: 0; margin-top: 4px; font-size: 10px; }
+  .marks-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 0.75rem; }
+  .mark-cell { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem; text-align: center; }
+  .mark-score { font-size: 16px; font-weight: 700; color: var(--purple-600); }
+  .mark-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
+
+  /* TABS */
+  .tab-bar { display: flex; gap: 4px; flex-wrap: wrap; padding: 1rem 1.5rem 0; border-bottom: 1px solid var(--border); background: #fafaf8; }
+  .tab-btn { padding: 7px 14px; border-radius: 8px 8px 0 0; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; border-bottom: none; color: var(--text-muted); background: transparent; position: relative; bottom: -1px; transition: all 0.15s; font-family: inherit; }
+  .tab-btn.active { background: var(--white); border-color: var(--border); color: var(--purple-600); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* STATS BAR */
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .stat-box { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
+  .stat-n { font-size: 26px; font-weight: 700; color: var(--purple-600); }
+  .stat-l { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* FILTER */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+  .filter-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+  .filt-btn { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); color: var(--text-muted); background: transparent; font-family: inherit; transition: all 0.15s; }
+  .filt-btn.on { background: var(--purple-600); color: #fff; border-color: var(--purple-600); }
+  .filt-btn[data-f="menilai"].on { background: var(--teal-600); border-color: var(--teal-600); }
+  .filt-btn[data-f="mencipta"].on { background: var(--coral-600); border-color: var(--coral-600); }
+
+  /* ANS TOGGLE */
+  .ans-toggle { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--purple-600); cursor: pointer; margin-top: 6px; background: none; border: none; font-family: inherit; padding: 0; }
+  .ans-toggle span { transition: transform 0.2s; display: inline-block; }
+  .ans-toggle.open span { transform: rotate(180deg); }
+  .ans-box { display: none; margin-top: 8px; background: var(--teal-50); border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px; color: var(--teal-800); line-height: 1.7; }
+  .ans-box.show { display: block; }
+
+  /* CHECKLIST */
+  .checklist { padding: 0; }
+  .check-item { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
+  .check-item:last-child { border-bottom: none; }
+  .check-icon { color: var(--teal-400); flex-shrink: 0; margin-top: 3px; font-weight: 700; }
+  .hidden { display: none !important; }
+
+  /* PRINT BTN */
+  .print-btn { background: var(--purple-600); color: white; border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; }
+  .print-btn:hover { background: var(--purple-800); }
+  .action-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .prog-badge { background: var(--amber-50); color: var(--amber-800); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 12px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .marks-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 20px; }
+    .topnav a { padding: 12px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav no-print">
+  <div class="topnav-inner">
+    <span class="topnav-brand">WM001</span>
+    <a href="#tugasan" onclick="scrollTo('tugasan')">Tugasan</a>
+    <a href="#guideline" onclick="scrollTo('guideline')">Panduan Slide</a>
+    <a href="#kbat" onclick="scrollTo('kbat')">Soalan KBAT</a>
+    <a href="#skema" onclick="scrollTo('skema')">Skema Jawapan</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-tag">Kolej Matrikulasi Kejuruteraan Johor &nbsp;·&nbsp; KPM</div>
+    <h1>Panduan Lengkap Pensyarah<br>Tugasan Kursus Pendidikan Moral</h1>
+    <div class="hero-sub">Merangkumi soalan tugasan, panduan pembentangan, soalan KBAT dan skema pemarkahan</div>
+    <div class="hero-chips">
+      <span class="hero-chip">WM001 Pendidikan Moral</span>
+      <span class="hero-chip">7 Soalan Tugasan</span>
+      <span class="hero-chip">21 Soalan KBAT</span>
+      <span class="hero-chip">Taksonomi Bloom Aras 4–6</span>
+    </div>
+  </div>
+
+  <div class="action-bar no-print">
+    <button class="print-btn" onclick="window.print()">&#128438; Cetak / Simpan PDF</button>
+    <span class="prog-badge">Klik setiap soalan untuk buka kandungan</span>
+  </div>
+
+  <!-- ==================== BAHAGIAN A: TUGASAN ==================== -->
+  <div id="tugasan">
+    <div class="sec-title">
+      <div class="sec-title-icon" style="background:#EEEDFE; color:#534AB7;">&#128203;</div>
+      <h2>Bahagian A — Soalan Tugasan</h2>
+    </div>
+
+    <div class="card open" id="q1">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">1</div>
+        <div class="card-title">Moral, Etika, Nilai + FPK + Penghayatan</div>
+        <div class="card-meta no-print">Klik untuk buka/tutup</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Jelaskan definisi moral, etika dan nilai serta perbezaan antara ketiga-tiga istilah tersebut. Huraikan juga nilai-nilai murni yang terdapat dalam Falsafah Pendidikan Kebangsaan serta terangkan bagaimanakah cara-cara kita menghayati nilai tersebut dalam kehidupan bermasyarakat.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="q2">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">2</div>
+        <div class="card-title">Nilai Diri & Keluarga + Peranan dalam Masyarakat</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Jelaskan konsep nilai diri dan keluarga serta huraikan bagaimakah nilai diri dan keluarga ini berperanan dalam masyarakat.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="q3">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">3</div>
+        <div class="card-title">Nilai Universal — Malaysia & Global</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Huraikan nilai-nilai universal dalam masyarakat Malaysia dan global yang masing-masing berbeza bangsa, agama dan budaya.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="q4">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">4</div>
+        <div class="card-title">Nilai Agama & Kepercayaan + Pembentukan Sahsiah</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Jelaskan tentang nilai agama dan kepercayaan dalam masyarakat Malaysia dan global serta apakah kepentingan nilai tersebut dalam pembentukan sahsiah, moral dan jati diri seseorang.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="q5">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">5</div>
+        <div class="card-title">Sosialisasi + Perlembagaan + Dasar Sosial Negara</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Jelaskan definisi sosialisasi dan huraikan bentuk-bentuk sosialisasi masyarakat majmuk dalam konteks Perlembagaan Malaysia dan Dasar Sosial Negara.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="q6">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">6</div>
+        <div class="card-title">Jati Diri Remaja + Perubahan & Penggilap Potensi</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Apakah pengertian Jati diri remaja dan terangkan perubahan-perubahan yang berlaku kepada seseorang remaja dalam usaha menggilap potensi diri mereka.
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="q7">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">7</div>
+        <div class="card-title">Isu & Cabaran Remaja + Nilai Positif Sebagai Solusi</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="tugasan-text">
+          <strong>Soalan:</strong> Jelaskan isu-isu dan cabaran remaja kini (pergaulan bebas, penyalahgunaan media massa, kecelaruan identity dan sebagainya) serta terangkan nilai-nilai positif yang perlu dihayati oleh remaja dalam menghadapi cabaran masa kini.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BAHAGIAN B: GUIDELINE ==================== -->
+  <div id="guideline">
+    <div class="sec-title" style="margin-top:2.5rem;">
+      <div class="sec-title-icon" style="background:#E1F5EE; color:#0F6E56;">&#128196;</div>
+      <h2>Bahagian B — Panduan Pembentangan Slide</h2>
+    </div>
+
+    <div class="card open">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num" style="background:#E1F5EE;color:#0F6E56;">&#9783;</div>
+        <div class="card-title">Rangka keseluruhan persembahan (cadangan 17 slide)</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="guide-section">
+          <div class="guide-label">Susunan slide yang disyorkan</div>
+          <div class="slide-grid">
+            <div class="slide-box"><div class="slide-box-t">Slide 1 — Tajuk</div><div class="slide-box-s">Nama, no. matrik, tarikh</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 2 — Isi Kandungan</div><div class="slide-box-s">Peta 7 soalan</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 3–4 — Soalan 1</div><div class="slide-box-s">Definisi + nilai FPK + penghayatan</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 5–6 — Soalan 2</div><div class="slide-box-s">Nilai diri & keluarga + peranan</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 7–8 — Soalan 3</div><div class="slide-box-s">Nilai universal + contoh nyata</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 9–10 — Soalan 4</div><div class="slide-box-s">Nilai agama + kepentingan sahsiah</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 11–12 — Soalan 5</div><div class="slide-box-s">Sosialisasi + Perlembagaan + DSN</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 13–14 — Soalan 6</div><div class="slide-box-s">Jati diri + perubahan remaja</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 15–16 — Soalan 7</div><div class="slide-box-s">Isu remaja + nilai solusi</div></div>
+            <div class="slide-box"><div class="slide-box-t">Slide 17 — Penutup</div><div class="slide-box-s">Rumusan + soal jawab</div></div>
+          </div>
+          <div class="highlight">&#128161; <strong>Panduan:</strong> Setiap soalan perlukan minimum 2 slide — satu untuk konsep/definisi, satu untuk contoh/aplikasi. Jangan padat semua maklumat dalam 1 slide.</div>
+          <div class="guide-label">Prinsip reka bentuk slide</div>
+          <div class="tip-row"><span class="tip-icon check">&#10003;</span><span>Maksimum 6 baris teks per slide — buang poin yang tidak perlu</span></div>
+          <div class="tip-row"><span class="tip-icon check">&#10003;</span><span>Sertakan gambar, ikon atau infografik bagi setiap konsep utama</span></div>
+          <div class="tip-row"><span class="tip-icon check">&#10003;</span><span>Gunakan warna konsisten — cadangan: 2–3 warna sahaja sepanjang pembentangan</span></div>
+          <div class="tip-row"><span class="tip-icon check">&#10003;</span><span>Font minimum 24pt untuk teks badan, 32pt untuk tajuk</span></div>
+          <div class="tip-row"><span class="tip-icon check">&#10003;</span><span>Gunakan jadual perbandingan (bukan senarai panjang) untuk soalan yang ada perbezaan</span></div>
+          <div class="tip-row"><span class="tip-icon cross">&#10007;</span><span style="color:var(--text-muted);">Elakkan salin-tampal teks dari nota — paraphrase kepada poin ringkas</span></div>
+          <div class="tip-row"><span class="tip-icon cross">&#10007;</span><span style="color:var(--text-muted);">Jangan baca terus dari slide semasa membentang</span></div>
+          <div class="guide-label">Format visual yang disyorkan</div>
+          <div class="format-chips">
+            <span class="fchip">Jadual Perbandingan</span>
+            <span class="fchip">Carta Sebab-Akibat</span>
+            <span class="fchip">Infografik Mini</span>
+            <span class="fchip">Garis Masa</span>
+            <span class="fchip">Peta Minda</span>
+            <span class="fchip">Gambar + Caption</span>
+            <span class="fchip">Kata-kata Hikmah</span>
+            <span class="fchip">Kes Berita Semasa</span>
+          </div>
+          <div class="guide-label">Teknik penglibatan audiens</div>
+          <div class="tip-row"><span class="tip-icon" style="color:var(--purple-600);">&#9670;</span><span><strong>Soalan pembuka:</strong> Mulakan setiap soalan dengan 1 soalan retorik sebelum membentangkan jawapan</span></div>
+          <div class="tip-row"><span class="tip-icon" style="color:var(--purple-600);">&#9670;</span><span><strong>Think-Pair-Share:</strong> Beri 30 saat untuk pelajar berbincang secara pasangan</span></div>
+          <div class="tip-row"><span class="tip-icon" style="color:var(--purple-600);">&#9670;</span><span><strong>Mentimeter / Polling:</strong> Gunakan untuk soalan 3 atau 7 bagi mendapatkan pendapat langsung</span></div>
+          <div class="tip-row"><span class="tip-icon" style="color:var(--purple-600);">&#9670;</span><span><strong>Kes berita viral:</strong> Sertakan 1 klip atau gambar berkaitan untuk soalan isu remaja</span></div>
+          <div class="tip-row"><span class="tip-icon" style="color:var(--purple-600);">&#9670;</span><span><strong>Peribahasa/Hadis:</strong> Masukkan 1 petikan bermakna per soalan untuk kesan emosional</span></div>
+          <div class="guide-label">Pengurusan masa</div>
+          <div class="slide-grid">
+            <div class="slide-box"><div class="slide-box-t">Pembukaan</div><div class="slide-box-s">1–2 minit</div></div>
+            <div class="slide-box"><div class="slide-box-t">Setiap soalan</div><div class="slide-box-s">3–4 minit</div></div>
+            <div class="slide-box"><div class="slide-box-t">Penutup + Q&A</div><div class="slide-box-s">2–3 minit</div></div>
+            <div class="slide-box"><div class="slide-box-t">Jumlah</div><div class="slide-box-s">≈ 25–30 minit</div></div>
+          </div>
+          <div class="guide-label" style="margin-top:1rem;">Senarai semak kualiti (self-check pelajar)</div>
+          <div class="checklist">
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Semua 7 soalan dijawab dengan lengkap (definisi + huraian + contoh)</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Menggunakan istilah yang tepat, bukan terjemahan kasar</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Ada rujukan atau sumber (buku teks, akta, dasar kerajaan)</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Sekurang-kurangnya 1 visual per soalan (gambar/jadual/carta)</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Warna tema konsisten sepanjang pembentangan</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Tidak membaca terus dari slide — ada hubungan mata dengan audiens</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Ada elemen interaktif (soalan, aktiviti, atau perbincangan)</span></div>
+            <div class="check-item"><span class="check-icon">&#10003;</span><span>Masa terkawal — tidak terlalu singkat atau meleret</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BAHAGIAN C: KBAT ==================== -->
+  <div id="kbat">
+    <div class="sec-title" style="margin-top:2.5rem;">
+      <div class="sec-title-icon" style="background:#FAEEDA; color:#633806;">&#128161;</div>
+      <h2>Bahagian C — Soalan KBAT (Aras Analisis, Penilaian & Ciptaan)</h2>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-n">21</div><div class="stat-l">Jumlah soalan KBAT</div></div>
+      <div class="stat-box"><div class="stat-n" style="color:#534AB7;">7</div><div class="stat-l">Aras Menganalisis</div></div>
+      <div class="stat-box"><div class="stat-n" style="color:#0F6E56;">7</div><div class="stat-l">Aras Menilai</div></div>
+      <div class="stat-box"><div class="stat-n" style="color:#993C1D;">7</div><div class="stat-l">Aras Mencipta</div></div>
+    </div>
+
+    <div class="filter-bar no-print">
+      <span class="filter-label">Tapis aras:</span>
+      <button class="filt-btn on" data-f="semua" onclick="filterKbat('semua',this)">Semua</button>
+      <button class="filt-btn" data-f="menganalisis" onclick="filterKbat('menganalisis',this)">Menganalisis</button>
+      <button class="filt-btn" data-f="menilai" onclick="filterKbat('menilai',this)">Menilai</button>
+      <button class="filt-btn" data-f="mencipta" onclick="filterKbat('mencipta',this)">Mencipta</button>
+    </div>
+
+    <!-- KBAT Q1 -->
+    <div class="card open" data-kq="1">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">1</div>
+        <div class="card-title">Moral, Etika, Nilai + FPK</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Bezakan antara moral, etika dan nilai dengan menggunakan contoh situasi kehidupan seharian. Mengapakah ketiga-tiga konsep ini tidak boleh dianggap sama?</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu kenal pasti perbezaan skop (moral = tingkah laku, etika = sistem prinsip, nilai = kepercayaan dalaman), sertakan contoh yang berbeza untuk setiap istilah, dan jelaskan mengapa percampuran ketiga-tiga konsep boleh menyebabkan kekeliruan dalam penilaian tindakan manusia.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Sejauh manakah 16 nilai murni dalam FPK masih relevan dalam mendidik generasi muda Malaysia pada abad ke-21? Berikan hujah yang kukuh dengan contoh.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar harus berhujah dengan bukti — nilai mana yang masih relevan (contoh: hormat-menghormati, bertanggungjawab), nilai mana yang mungkin perlu dikemaskini dalam konteks digital, dan berikan pendirian yang kukuh dengan justifikasi.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Reka bentuk sebuah program "Hari Nilai Murni" untuk sekolah menengah bagi menghayati sekurang-kurangnya 5 nilai FPK. Terangkan aktiviti, kaedah pelaksanaan dan cara pengukuran kejayaan program tersebut.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu: (1) senaraikan 5 nilai FPK yang dipilih beserta justifikasi, (2) cadangkan aktiviti bersesuaian untuk setiap nilai, (3) terangkan cara pelaksanaan praktikal, (4) cadangkan indikator kejayaan yang boleh diukur. Kreativiti dan kebolehlaksanaan dinilai.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBAT Q2 -->
+    <div class="card" data-kq="2">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">2</div>
+        <div class="card-title">Nilai Diri & Keluarga</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Analisis bagaimana kelemahan nilai dalam institusi keluarga boleh membawa kepada masalah sosial. Gunakan sekurang-kurangnya dua contoh kes nyata yang berlaku di Malaysia.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu kenal pasti hubungan sebab-akibat antara keruntuhan nilai keluarga (perceraian, kurang komunikasi, ibu bapa sibuk bekerja) dengan masalah sosial (ponteng sekolah, penagihan, gengsterisme). Kes nyata seperti statistik perceraian atau laporan media boleh disertakan.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Nilaikan kepentingan nilai diri berbanding nilai keluarga dalam membentuk individu yang berakhlak mulia. Manakah yang lebih berpengaruh? Berikan hujah yang kukuh.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Jawapan tidak ada betul/salah — pelajar dinilai berdasarkan kekuatan hujah, keupayaan membanding-beza kedua-dua sisi, dan konsistensi pendirian. Mereka boleh berhujah bahawa kedua-duanya saling melengkapi, dengan sokongan teori atau contoh.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Binakan sebuah "Piagam Keluarga" yang mengandungi sekurang-kurangnya 8 nilai penting yang perlu diamalkan oleh setiap ahli keluarga untuk memastikan perpaduan dan kesejahteraan.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu: (1) pilih 8 nilai yang relevan, (2) berikan penjelasan ringkas setiap nilai, (3) format sebagai piagam rasmi dan menarik, (4) jelaskan mengapa nilai-nilai tersebut dipilih khusus untuk konteks keluarga Malaysia.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBAT Q3 -->
+    <div class="card" data-kq="3">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">3</div>
+        <div class="card-title">Nilai Universal</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Analisis mengapa konflik antara kaum atau bangsa masih berlaku walaupun terdapat nilai-nilai universal yang diakui semua pihak. Apakah jurang antara nilai yang diakui dengan nilai yang diamalkan?</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu kenal pasti faktor jurang (kepentingan peribadi, prasangka, media, sejarah kolonial, agama ekstrem) dan jelaskan mengapa nilai di atas kertas tidak semestinya diamalkan. Contoh konflik global atau tempatan boleh digunakan.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Adakah konsep nilai universal benar-benar wujud, atau ia hanya mencerminkan nilai-nilai Barat yang dipaksakan kepada dunia? Nilaikan pernyataan ini dengan bukti dari pelbagai budaya.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Soalan ini mendorong pemikiran kritis. Pelajar perlu pertimbangkan kedua-dua sisi: nilai yang memang sejagat (kasih sayang, keadilan) vs kritik bahawa "hak asasi manusia" ada dimensi budaya tertentu. Hujah perlu disokong dengan contoh merentasi budaya Asia, Afrika dan Barat.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Hasilkan satu inisiatif kempen "Nilai Bersama Malaysia" yang menyatukan tiga kaum utama berdasarkan nilai universal. Terangkan tema, slogan, aktiviti dan sasaran kumpulan kempen tersebut.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Penilaian merangkumi: (1) kesesuaian tema dengan nilai universal, (2) kreativiti slogan, (3) aktiviti yang inklusif untuk semua kaum, (4) sasaran kumpulan yang realistik, (5) potensi impak terhadap perpaduan nasional.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBAT Q4 -->
+    <div class="card" data-kq="4">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">4</div>
+        <div class="card-title">Nilai Agama & Kepercayaan</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Analisis persamaan dan perbezaan nilai moral yang diajar oleh agama Islam, Kristian dan Buddha dalam membentuk akhlak penganutnya. Apakah implikasinya terhadap masyarakat majmuk Malaysia?</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu kenal pasti nilai sepunya (kejujuran, kasih sayang, hormat ibu bapa) dan nilai yang berbeza dari segi amalan, kemudian rumuskan implikasi positif (perpaduan melalui persamaan) terhadap masyarakat majmuk.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Adakah pendidikan nilai agama di sekolah mencukupi untuk membentuk sahsiah dan jati diri pelajar yang kukuh? Nilaikan keberkesanannya berdasarkan situasi remaja masa kini.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu nilai kelebihan pendidikan agama di sekolah (sistematik, berpanduan), kelemahannya (masa terhad, tidak dipraktikkan di rumah), dan cadangkan penambahbaikan. Pendirian mesti disokong dengan fakta atau contoh pemerhatian.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Reka satu modul "Pembentukan Sahsiah Melalui Nilai Agama" selama 4 minggu untuk pelajar matrikulasi, merangkumi objektif, aktiviti dan cara penilaian impak modul tersebut.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu hasilkan: (1) objektif yang SMART, (2) aktiviti mingguan yang praktikal dan berbeza, (3) kaedah penilaian impak (portfolio refleksi, pemerhatian, perbincangan), (4) nilai agama yang disasarkan dalam setiap aktiviti.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBAT Q5 -->
+    <div class="card" data-kq="5">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">5</div>
+        <div class="card-title">Sosialisasi + Perlembagaan + DSN</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Analisis bagaimana media sosial telah mengubah proses sosialisasi remaja Malaysia berbanding sosialisasi tradisional melalui keluarga dan sekolah. Apakah kesan positif dan negatifnya?</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar bandingkan sosialisasi primer/sekunder tradisional dengan sosialisasi melalui media sosial (influencer, peer online, viral content). Kesan positif: akses maklumat luas, pembinaan identiti. Kesan negatif: echo chamber, tekanan rakan sebaya digital, kecelaruan nilai.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Sejauh manakah Dasar Sosial Negara (2003) berjaya menangani isu sosialisasi dalam masyarakat majmuk Malaysia? Nilaikan kejayaan dan kegagalannya berdasarkan situasi semasa negara.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu tahu matlamat DSN, kenal pasti bukti kejayaan (program integrasi, sekolah wawasan) dan kegagalan (masih wujud polarisasi kaum, sekolah vernakular berasingan), kemudian buat penilaian keseluruhan yang seimbang.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Cadangkan penambahbaikan kepada Dasar Sosial Negara supaya ia lebih relevan dan berkesan dalam menangani cabaran sosialisasi masyarakat Malaysia pada tahun 2025 dan seterusnya.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu: (1) kenal pasti kelemahan DSN semasa, (2) cadangkan penambahbaikan spesifik, (3) pastikan cadangan tidak bercanggah dengan Perlembagaan, (4) jelaskan bagaimana cadangan akan meningkatkan integrasi antara kaum secara praktikal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBAT Q6 -->
+    <div class="card" data-kq="6">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">6</div>
+        <div class="card-title">Jati Diri Remaja</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Analisis faktor-faktor yang menyebabkan sesetengah remaja gagal membentuk jati diri yang kukuh walaupun menerima pendidikan formal yang baik. Apakah peranan persekitaran, rakan sebaya dan media?</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar perlu kenal pasti faktor dalaman (konsep kendiri lemah, tekanan emosi) dan luaran (persekitaran negatif, rakan sebaya bermasalah, kandungan media yang merosakkan), serta hubungkait antara faktor-faktor tersebut dengan kegagalan pembentukan jati diri.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Nilaikan keberkesanan program-program kerajaan seperti RIMUP, PLKN atau program belia dalam membantu remaja Malaysia menggilap potensi dan memperkukuh jati diri mereka.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar nilai program yang dipilih: objektif, pelaksanaan, impak sebenar, kritikan (jika ada). Penilaian perlu seimbang — akui kelebihan program sambil kenal pasti ruang penambahbaikan, disokong dengan statistik atau kajian jika ada.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Bina pelan pembangunan diri peribadi selama 6 bulan yang bertujuan menggilap sekurang-kurangnya tiga potensi diri anda. Pelan ini mesti merangkumi matlamat, strategi, jadual dan cara mengukur kemajuan.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Ini soalan refleksi peribadi — tiada jawapan standard. Penilaian berdasarkan: (1) realisme matlamat, (2) spesifik dan berstruktur pelan, (3) strategi yang pelbagai, (4) kaedah pengukuran yang jelas (KPI peribadi).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KBAT Q7 -->
+    <div class="card" data-kq="7">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num">7</div>
+        <div class="card-title">Isu & Cabaran Remaja</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body kbat-section">
+        <div class="kbat-item" data-level="menganalisis">
+          <div class="kbat-row"><span class="level-badge lv-a">Menganalisis</span><span class="kbat-q">Analisis bagaimana penyalahgunaan media sosial (cyberbullying, hoaks, ketagihan skrin) secara langsung menyumbang kepada kecelaruan identiti dalam kalangan remaja Malaysia. Gunakan contoh kes yang berkaitan.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Pelajar kenal pasti mekanisme: perbandingan sosial, tekanan untuk "fit in" dalam talian, identiti palsu di media sosial, kesan cyberbullying terhadap konsep kendiri. Hubungkan kepada kecelaruan identiti dengan contoh spesifik.</div>
+        </div>
+        <div class="kbat-item" data-level="menilai">
+          <div class="kbat-row"><span class="level-badge lv-n">Menilai</span><span class="kbat-q">Apakah punca utama pergaulan bebas dalam kalangan remaja Malaysia hari ini? Nilaikan sama ada institusi keluarga, sekolah atau kerajaan yang perlu memikul tanggungjawab terbesar dalam menanganinya.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Soalan penilaian berbilang perspektif. Pelajar perlu: (1) kenal pasti punca utama dengan justifikasi, (2) nilai peranan setiap institusi secara adil, (3) ambil pendirian yang jelas tentang tanggungjawab terbesar, (4) cadangkan tindakan konkrit.</div>
+        </div>
+        <div class="kbat-item" data-level="mencipta">
+          <div class="kbat-row"><span class="level-badge lv-c">Mencipta</span><span class="kbat-q">Rekabentuk kempen kesedaran digital bertajuk "Remaja Bijak, Malaysia Hebat" untuk menangani isu penyalahgunaan media sosial. Huraikan konsep, platform, mesej utama, dan cara mengukur kejayaan kempen.</span></div>
+          <button class="ans-toggle" onclick="toggleAns(this)">&#9660; Panduan jawapan</button>
+          <div class="ans-box">Penilaian merangkumi: (1) kejelasan konsep dan keselarasan dengan tajuk, (2) kesesuaian platform dengan sasaran remaja (TikTok, Instagram, YouTube), (3) mesej utama yang kuat dan mudah diingat, (4) KPI kempen yang boleh diukur.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BAHAGIAN D: SKEMA ==================== -->
+  <div id="skema">
+    <div class="sec-title" style="margin-top:2.5rem;">
+      <div class="sec-title-icon" style="background:#E1F5EE; color:#0F6E56;">&#10003;</div>
+      <h2>Bahagian D — Skema Pemarkahan Pembentangan</h2>
+    </div>
+
+    <div class="card open">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num" style="background:#E1F5EE;color:#0F6E56;">&#9733;</div>
+        <div class="card-title">Kriteria pemarkahan keseluruhan (100 markah)</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="skema-wrap">
+          <div class="marks-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:1.25rem;">
+            <div class="mark-cell"><div class="mark-score">40%</div><div class="mark-label">Kandungan &amp; Isi</div></div>
+            <div class="mark-cell"><div class="mark-score">25%</div><div class="mark-label">Pembentangan Lisan</div></div>
+            <div class="mark-cell"><div class="mark-score">20%</div><div class="mark-label">Reka Bentuk Slide</div></div>
+            <div class="mark-cell"><div class="mark-score">15%</div><div class="mark-label">Elemen Interaktif</div></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">A — Kandungan &amp; Isi (40 markah)</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>36–40:</strong> Semua 7 soalan dijawab dengan lengkap, tepat dan mendalam. Ada contoh/aplikasi relevan. Ada rujukan/sumber yang sahih.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>28–35:</strong> Kebanyakan soalan dijawab dengan baik. Ada contoh tetapi kurang mendalam atau rujukan kurang.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>20–27:</strong> Jawapan umum dan tidak mendalam. Contoh terhad. Ada beberapa soalan yang tidak dijawab sepenuhnya.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>0–19:</strong> Jawapan sangat terhad, tidak relevan atau lebih dari 2 soalan tidak dijawab.</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">B — Pembentangan Lisan (25 markah)</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>22–25:</strong> Suara jelas, yakin dan fasih. Tidak membaca dari slide. Ada hubungan mata dengan audiens. Masa terkawal.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>17–21:</strong> Suara jelas tetapi kadang-kala membaca dari slide. Hubungan mata sederhana. Masa agak terkawal.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>12–16:</strong> Banyak membaca dari slide. Suara kurang jelas atau terlalu perlahan/laju. Hubungan mata kurang.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>0–11:</strong> Tidak fasih. Bergantung sepenuhnya pada nota atau slide. Masa tidak terkawal.</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">C — Reka Bentuk Slide (20 markah)</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>18–20:</strong> Slide bersih, menarik dan profesional. Warna konsisten. Ada visual (gambar/jadual/carta) untuk setiap soalan. Tidak terlalu padat.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>14–17:</strong> Slide kemas tetapi kurang visual. Warna agak konsisten. Ada beberapa slide yang terlalu padat dengan teks.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>10–13:</strong> Slide biasa-biasa. Kurang visual. Teks terlalu banyak atau font terlalu kecil.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>0–9:</strong> Slide tidak menarik, tidak konsisten atau sukar dibaca dari jauh.</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">D — Elemen Interaktif (15 markah)</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>13–15:</strong> Ada minimum 3 elemen interaktif (soalan kepada audiens, aktiviti, polling, perbincangan). Audiens terlibat aktif.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>10–12:</strong> Ada 1–2 elemen interaktif. Penglibatan audiens sederhana.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>6–9:</strong> Hanya ada 1 elemen interaktif yang lemah atau terpaksa.</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span><strong>0–5:</strong> Tiada elemen interaktif. Pembentangan sehala sepenuhnya.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per soalan skema -->
+    <div class="card">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num" style="background:#FAEEDA;color:#633806;">&#9998;</div>
+        <div class="card-title">Skema isi kandungan per soalan (rujukan pensyarah)</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="skema-wrap">
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 1 — Moral, Etika, Nilai + FPK</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Definisi ketiga-tiga istilah dengan tepat (3 definisi jelas)</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Perbezaan dalam jadual / carta perbandingan yang jelas (fokus, skop, contoh)</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Senaraikan sekurang-kurangnya 8 daripada 16 nilai murni FPK</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Cara penghayatan: minimum 3 contoh konkrit dalam kehidupan bermasyarakat</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 2 — Nilai Diri & Keluarga</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Konsep nilai diri: integriti, tanggungjawab, disiplin diri — dengan definisi ringkas</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Konsep nilai keluarga: kasih sayang, hormat, komunikasi, perpaduan</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Peranan dalam masyarakat: minimum 3 peranan jelas dengan contoh</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Bonus: diagram/carta alir Individu → Keluarga → Komuniti → Negara</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 3 — Nilai Universal</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Definisi nilai universal yang tepat</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Minimum 5 contoh nilai universal dengan contoh merentasi bangsa/agama/budaya</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Konteks Malaysia (3 kaum) dan global (PBB/hak asasi) disentuh</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 4 — Nilai Agama & Kepercayaan</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Nilai agama utama di Malaysia: minimum 3 agama dengan contoh nilai</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Kepentingan: minimum 4 kepentingan dalam pembentukan sahsiah, moral dan jati diri</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Bonus: carta hubungan nilai agama → sahsiah → jati diri</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 5 — Sosialisasi</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Definisi sosialisasi primer dan sekunder yang tepat</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Bentuk-bentuk sosialisasi masyarakat majmuk (minimum 3 bentuk)</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Kaitan dengan Perlembagaan: minimum 2 peruntukan relevan (Perkara 3, 11, 12, 152, 153)</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Dasar Sosial Negara (2003): matlamat dan prinsip utama</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 6 — Jati Diri Remaja</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Definisi jati diri remaja yang komprehensif</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Perubahan remaja: fizikal, emosi, kognitif dan sosial (minimum 3 aspek)</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Cara menggilap potensi: minimum 4 cara dengan contoh praktikal</span></div>
+          </div>
+
+          <div class="skema-box">
+            <div class="skema-box-title">Soalan 7 — Isu & Cabaran Remaja</div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Isu-isu remaja: minimum 4 isu dengan penerangan yang jelas</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Nilai positif sebagai penyelesaian: minimum 5 nilai yang dihubungkaitkan dengan isu spesifik</span></div>
+            <div class="skema-row"><span class="skema-dot">&#9679;</span><span>Bonus: cadangan tindakan konkrit yang boleh dilaksanakan oleh remaja</span></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Band descriptor -->
+    <div class="card" style="margin-bottom:2rem;">
+      <div class="card-head" onclick="toggleCard(this)">
+        <div class="card-num" style="background:#FAECE7;color:#712B13;">&#9670;</div>
+        <div class="card-title">Deskriptor band gred akhir</div>
+        <span class="card-chev">&#8964;</span>
+      </div>
+      <div class="card-body">
+        <div class="skema-wrap">
+          <div class="marks-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="mark-cell" style="border-left:4px solid #1D9E75;">
+              <div class="mark-score" style="color:#1D9E75;">90–100</div>
+              <div class="mark-label">A+ / Cemerlang<br>Melepasi semua kriteria</div>
+            </div>
+            <div class="mark-cell" style="border-left:4px solid #534AB7;">
+              <div class="mark-score" style="color:#534AB7;">75–89</div>
+              <div class="mark-label">A / Sangat Baik<br>Memenuhi kebanyakan kriteria</div>
+            </div>
+            <div class="mark-cell" style="border-left:4px solid #EF9F27;">
+              <div class="mark-score" style="color:#854F0B;">60–74</div>
+              <div class="mark-label">B / Baik<br>Memenuhi kriteria asas</div>
+            </div>
+            <div class="mark-cell" style="border-left:4px solid #E24B4A;">
+              <div class="mark-score" style="color:#A32D2D;">Di bawah 60</div>
+              <div class="mark-label">C ke bawah<br>Perlu penambahbaikan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; padding:1.5rem 0; color:var(--text-muted); font-size:13px; border-top:1px solid var(--border);">
+    WM001 Pendidikan Moral &nbsp;|&nbsp; Kolej Matrikulasi Kejuruteraan Johor, KPM &nbsp;|&nbsp; Panduan Pensyarah
+  </div>
+
+</div>
+
+<script>
+function toggleCard(h) {
+  h.parentElement.classList.toggle('open');
+}
+function toggleAns(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('show');
+  btn.textContent = btn.classList.contains('open') ? '▲ Sembunyikan' : '▼ Panduan jawapan';
+}
+function filterKbat(f, el) {
+  document.querySelectorAll('.filt-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.kbat-item').forEach(item => {
+    if (f === 'semua' || item.dataset.level === f) {
+      item.classList.remove('hidden');
+    } else {
+      item.classList.add('hidden');
+    }
+  });
+}
+document.querySelectorAll('.topnav a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const id = this.getAttribute('href').substring(1);
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
