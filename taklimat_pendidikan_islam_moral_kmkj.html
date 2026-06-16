@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taklimat Pendidikan Islam & Moral — KMKJ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f5f3; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; }
+
+.container { width: 100%; max-width: 760px; background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+
+.top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.institution { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0F6E56; }
+.slide-counter { font-size: 12px; color: #888; }
+
+.prog-bar { width: 100%; height: 3px; background: #e5e5e3; border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden; }
+.prog-fill { height: 100%; background: #0F6E56; border-radius: 2px; transition: width 0.3s ease; }
+
+.slides { min-height: 420px; }
+.slide { display: none; animation: fadeIn 0.3s ease; }
+.slide.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.slide-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-bottom: 6px; }
+.slide-title { font-size: 24px; font-weight: 600; color: #1a1a1a; line-height: 1.3; margin-bottom: 6px; }
+.slide-subtitle { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+
+.hero-card { background: #E1F5EE; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid #9FE1CB; }
+.hero-card h2 { font-size: 18px; font-weight: 600; color: #085041; margin-bottom: 4px; }
+.hero-card p { font-size: 14px; color: #0F6E56; line-height: 1.6; }
+
+.info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1rem; }
+@media(max-width:600px){ .info-grid { grid-template-columns: repeat(2,1fr); } }
+.info-card { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 1rem; }
+.info-card .icon { font-size: 22px; margin-bottom: 8px; color: #0F6E56; display: block; }
+.info-card .label { font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.info-card .value { font-size: 16px; font-weight: 600; color: #1a1a1a; }
+.info-card .note { font-size: 11px; color: #888; margin-top: 3px; }
+
+.warning-box { background: #FAEEDA; border-radius: 8px; padding: 0.875rem 1rem; border: 1px solid #FAC775; display: flex; gap: 10px; align-items: flex-start; }
+.warning-box i { color: #854F0B; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.warning-box p { font-size: 13px; color: #633806; line-height: 1.5; }
+
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.sum-card { border-radius: 12px; padding: 1.25rem; border: 1px solid; }
+.sum-card.pb { background: #E6F1FB; border-color: #85B7EB; }
+.sum-card.pb h3 { color: #0C447C; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.sum-card.pb .big { color: #0C447C; font-size: 28px; font-weight: 700; margin: 4px 0; }
+.sum-card.pb p { color: #185FA5; font-size: 12px; }
+.sum-card.pbl { background: #E1F5EE; border-color: #5DCAA5; }
+.sum-card.pbl h3 { color: #085041; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.sum-card.pbl .big { color: #085041; font-size: 28px; font-weight: 700; margin: 4px 0; }
+.sum-card.pbl p { color: #0F6E56; font-size: 12px; }
+
+.tips-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-item { background: #f8f8f6; border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px; color: #333; display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.tip-item i { color: #0F6E56; font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.section-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #999; margin-bottom: 10px; margin-top: 1rem; }
+
+.mark-badge { display: inline-flex; align-items: center; gap: 6px; background: #E1F5EE; border: 1px solid #5DCAA5; border-radius: 20px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: #085041; margin-bottom: 1rem; }
+
+.criteria-list { display: flex; flex-direction: column; gap: 8px; }
+.criteria-item { background: #fff; border: 1px solid #e5e5e3; border-radius: 8px; padding: 0.75rem 1rem; display: flex; gap: 12px; align-items: flex-start; }
+.criteria-num { width: 26px; height: 26px; border-radius: 50%; background: #E1F5EE; color: #085041; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.ci-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+.ci-desc { font-size: 12px; color: #666; }
+
+.add-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media(max-width:500px){ .add-info-grid { grid-template-columns: repeat(2,1fr); } }
+.ai-card { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 0.875rem; text-align: center; }
+.ai-card i { font-size: 26px; margin-bottom: 8px; display: block; color: #0F6E56; }
+.ai-card .ai-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+.ai-card .ai-desc { font-size: 11px; color: #777; line-height: 1.4; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.pbl-card { background: #fff; border: 1px solid #e5e5e3; border-radius: 12px; padding: 1rem; }
+.pbl-head { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.pbl-head i { color: #0F6E56; font-size: 16px; }
+.pbl-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.pbl-list li { font-size: 12px; color: #666; padding-left: 12px; position: relative; line-height: 1.4; }
+.pbl-list li::before { content: "–"; position: absolute; left: 0; color: #0F6E56; font-weight: bold; }
+
+.phase-row { display: flex; gap: 8px; align-items: stretch; }
+.phase-box { flex: 1; background: #fff; border: 1px solid #e5e5e3; border-radius: 8px; padding: 0.75rem; }
+.phase-title { font-size: 12px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.phase-title i { font-size: 14px; color: #0F6E56; }
+.phase-box ul { list-style: none; }
+.phase-box ul li { font-size: 11px; color: #666; padding: 2px 0 2px 10px; position: relative; }
+.phase-box ul li::before { content: "·"; position: absolute; left: 0; color: #0F6E56; font-weight: bold; }
+.phase-arrow { display: flex; align-items: center; color: #ccc; font-size: 18px; }
+
+.nav-row { display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e5e3; }
+.nav-dots { display: flex; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #ddd; cursor: pointer; transition: all 0.2s; border: none; }
+.dot.active { background: #0F6E56; width: 20px; border-radius: 4px; }
+.nav-btns { display: flex; gap: 8px; }
+.nav-btn { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 7px 16px; cursor: pointer; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #333; transition: background 0.15s; font-family: inherit; }
+.nav-btn:hover { background: #f5f5f3; }
+.nav-btn.primary { background: #0F6E56; color: #fff; border-color: #0F6E56; }
+.nav-btn.primary:hover { background: #085041; }
+.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.footer-note { text-align: center; margin-top: 1rem; font-size: 11px; color: #aaa; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <span class="institution">Kolej Matrikulasi Kejuruteraan Johor</span>
+    <span class="slide-counter" id="counter">1 / 6</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog" style="width:16.67%"></div></div>
+
+  <div class="slides">
+
+    <!-- SLIDE 1 -->
+    <div class="slide active" id="s1">
+      <p class="slide-eyebrow">Taklimat Kursus</p>
+      <h1 class="slide-title">Pendidikan Islam & Pendidikan Moral</h1>
+      <p class="slide-subtitle">Semester Semasa — Maklumat Kursus</p>
+      <div class="hero-card">
+        <h2>Selamat Datang!</h2>
+        <p>Kursus ini direka untuk membina nilai, akhlak, dan pemikiran kritis pelajar melalui pendekatan Islam dan moral yang komprehensif.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <i class="ti ti-book-2 icon"></i>
+          <p class="label">Status Kursus</p>
+          <p class="value">Wajib</p>
+          <p class="note">Semua pelajar</p>
+        </div>
+        <div class="info-card">
+          <i class="ti ti-users icon"></i>
+          <p class="label">Kaedah P&P</p>
+          <p class="value">Tutorial</p>
+          <p class="note">Hanya sesi tutorial</p>
+        </div>
+        <div class="info-card">
+          <i class="ti ti-clock icon"></i>
+          <p class="label">Masa</p>
+          <p class="value">1 Jam</p>
+          <p class="note">Seminggu</p>
+        </div>
+        <div class="info-card">
+          <i class="ti ti-calendar icon"></i>
+          <p class="label">Kehadiran</p>
+          <p class="value">100%</p>
+          <p class="note">Tiada ponteng</p>
+        </div>
+      </div>
+      <div class="warning-box">
+        <i class="ti ti-alert-triangle"></i>
+        <p><strong>Penting:</strong> Setiap 1 sesi yang diponteng = kehilangan 1 jam kehadiran. Pelajar tidak akan mencapai 100% kehadiran jika ponteng walaupun sekali.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="s2">
+      <p class="slide-eyebrow">Teknik Penilaian</p>
+      <h1 class="slide-title">Struktur Pentaksiran Kursus</h1>
+      <p class="slide-subtitle">Penilaian Berterusan sahaja — tiada peperiksaan akhir</p>
+      <div class="summary-grid">
+        <div class="sum-card pb">
+          <h3><i class="ti ti-clipboard-list"></i> Pembentangan (PB)</h3>
+          <p class="big">100</p>
+          <p>markah — Tugasan individu / berkumpulan</p>
+        </div>
+        <div class="sum-card pbl">
+          <h3><i class="ti ti-bulb"></i> Projek (PBL)</h3>
+          <p class="big">100</p>
+          <p>markah — Tugasan berkumpulan</p>
+        </div>
+      </div>
+      <div class="warning-box" style="margin-bottom:1rem;">
+        <i class="ti ti-info-circle"></i>
+        <p>Kedua-dua komponen ini membentuk keseluruhan penilaian. Penglibatan aktif dan konsisten adalah kunci kejayaan dalam kursus ini.</p>
+      </div>
+      <p class="section-label" style="margin-top:0.5rem;">Objektif Penilaian</p>
+      <div class="tips-list">
+        <div class="tip-item"><i class="ti ti-target"></i>Menilai kefahaman konsep Islam dan moral secara menyeluruh</div>
+        <div class="tip-item"><i class="ti ti-users"></i>Memupuk kemahiran kolaborasi dan kepimpinan dalam kumpulan</div>
+        <div class="tip-item"><i class="ti ti-brain"></i>Mengembangkan pemikiran kritis dan aplikasi nilai dalam kehidupan</div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="s3">
+      <p class="slide-eyebrow">Komponen 1 — 100 Markah</p>
+      <h1 class="slide-title">Penilaian Berterusan (PB)</h1>
+      <p class="slide-subtitle">Pembentangan tajuk / tugasan individu atau berkumpulan</p>
+      <div class="mark-badge"><i class="ti ti-star"></i> Kriteria Penilaian Pembentangan</div>
+      <div class="criteria-list">
+        <div class="criteria-item"><div class="criteria-num">1</div><div><p class="ci-title">Slaid Pembentangan</p><p class="ci-desc">Reka bentuk, susun atur, dan kejelasan maklumat dalam slaid</p></div></div>
+        <div class="criteria-item"><div class="criteria-num">2</div><div><p class="ci-title">Kaedah Pembentangan</p><p class="ci-desc">Gaya penyampaian, keyakinan diri, dan keberkesanan komunikasi</p></div></div>
+        <div class="criteria-item"><div class="criteria-num">3</div><div><p class="ci-title">Kemampuan Mengolah Idea & Menjawab Soalan</p><p class="ci-desc">Ketepatan jawapan, kedalaman pemahaman, dan penguasaan topik</p></div></div>
+        <div class="criteria-item"><div class="criteria-num">4</div><div><p class="ci-title">Keaktifan</p><p class="ci-desc">Penglibatan aktif semasa sesi, soal jawab, dan interaksi dengan rakan</p></div></div>
+        <div class="criteria-item"><div class="criteria-num">5</div><div><p class="ci-title">Kreativiti & Pemikiran Kritis</p><p class="ci-desc">Inovasi dalam penyampaian dan keupayaan analisis yang mendalam</p></div></div>
+        <div class="criteria-item"><div class="criteria-num">6</div><div><p class="ci-title">Persediaan (Sebelum, Semasa & Selepas)</p><p class="ci-desc">Bukti persediaan menyeluruh merangkumi semua fasa pembentangan</p></div></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide" id="s4">
+      <p class="slide-eyebrow">Komponen 1 — Maklumat Tambahan</p>
+      <h1 class="slide-title">Bahan Sokongan Pembentangan</h1>
+      <p class="slide-subtitle">Elemen tambahan yang meningkatkan markah dan kualiti pembentangan</p>
+      <div class="add-info-grid">
+        <div class="ai-card"><i class="ti ti-video"></i><p class="ai-title">Video</p><p class="ai-desc">Video berkaitan topik, klip berita, atau dokumentari yang relevan</p></div>
+        <div class="ai-card"><i class="ti ti-news"></i><p class="ai-title">Keratan Akhbar</p><p class="ai-desc">Artikel semasa yang menghubungkan topik dengan isu masyarakat</p></div>
+        <div class="ai-card"><i class="ti ti-help-circle"></i><p class="ai-title">Kuiz Interaktif</p><p class="ai-desc">Soalan kuiz untuk peserta bagi meningkatkan penglibatan aktif</p></div>
+        <div class="ai-card"><i class="ti ti-presentation"></i><p class="ai-title">Demonstrasi</p><p class="ai-desc">Lakonan, simulasi, atau demonstrasi amali berkaitan topik</p></div>
+        <div class="ai-card"><i class="ti ti-chart-bar"></i><p class="ai-title">Infografik</p><p class="ai-desc">Visual data atau statistik yang menyokong hujah pembentangan</p></div>
+        <div class="ai-card"><i class="ti ti-message-circle"></i><p class="ai-title">Perbincangan</p><p class="ai-desc">Sesi forum atau debat ringkas berkaitan isu yang dibentangkan</p></div>
+      </div>
+      <div class="warning-box" style="margin-top:1rem;">
+        <i class="ti ti-lightbulb"></i>
+        <p>Gunakan sekurang-kurangnya 2 elemen maklumat tambahan untuk pembentangan yang lebih berkesan dan mendapat markah lebih tinggi.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide" id="s5">
+      <p class="slide-eyebrow">Komponen 2 — 100 Markah</p>
+      <h1 class="slide-title">Penilaian Berasaskan Projek (PBL)</h1>
+      <p class="slide-subtitle">Tugasan berkumpulan — merancang, melaksana & melaporkan projek</p>
+      <div class="two-col">
+        <div class="pbl-card">
+          <p class="pbl-head"><i class="ti ti-user-check"></i>Peranan Ahli</p>
+          <ul class="pbl-list">
+            <li>Bertindak sebagai penyelaras (ketua)</li>
+            <li>Bertindak sebagai peserta aktif</li>
+            <li>Agihan tugas yang seimbang</li>
+          </ul>
+        </div>
+        <div class="pbl-card">
+          <p class="pbl-head"><i class="ti ti-activity"></i>Tahap Penglibatan</p>
+          <ul class="pbl-list">
+            <li>Konsistensi kehadiran mesyuarat</li>
+            <li>Sumbangan idea dan kerja</li>
+            <li>Komunikasi dalam kumpulan</li>
+          </ul>
+        </div>
+      </div>
+      <p class="section-label">Fasa Pengurusan Projek</p>
+      <div class="phase-row">
+        <div class="phase-box">
+          <p class="phase-title"><i class="ti ti-clipboard"></i>Sebelum</p>
+          <ul><li>Perancangan projek</li><li>Pembahagian tugas</li><li>Jadual kerja</li><li>Penetapan objektif</li></ul>
+        </div>
+        <div class="phase-arrow"><i class="ti ti-arrow-right"></i></div>
+        <div class="phase-box">
+          <p class="phase-title"><i class="ti ti-loader"></i>Semasa</p>
+          <ul><li>Pelaksanaan aktiviti</li><li>Pemantauan kemajuan</li><li>Penyelesaian masalah</li><li>Dokumentasi</li></ul>
+        </div>
+        <div class="phase-arrow"><i class="ti ti-arrow-right"></i></div>
+        <div class="phase-box">
+          <p class="phase-title"><i class="ti ti-check"></i>Selepas</p>
+          <ul><li>Penyediaan laporan</li><li>Refleksi kumpulan</li><li>Pembentangan dapatan</li><li>Penilaian kendiri</li></ul>
+        </div>
+      </div>
+      <div class="pbl-card" style="margin-top:1rem;">
+        <p class="pbl-head"><i class="ti ti-file-text"></i>Laporan Projek</p>
+        <p style="font-size:12px; color:#666; line-height:1.5;">Laporan lengkap merangkumi: latar belakang, objektif, metodologi, dapatan, perbincangan, cadangan, dan refleksi kumpulan. Format laporan mengikut panduan pensyarah.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide" id="s6">
+      <p class="slide-eyebrow">Panduan & Tips</p>
+      <h1 class="slide-title">Kunci Kejayaan Kursus</h1>
+      <p class="slide-subtitle">Amalan terbaik untuk cemerlang dalam Pendidikan Islam & Moral</p>
+      <div class="tips-list">
+        <div class="tip-item"><i class="ti ti-calendar-check"></i><div><strong>Kehadiran Penuh:</strong> Jangan ponteng walaupun sekali. Setiap sesi tutorial adalah peluang markah kehadiran yang tidak dapat diganti.</div></div>
+        <div class="tip-item"><i class="ti ti-clock"></i><div><strong>Pengurusan Masa:</strong> Mulakan persediaan pembentangan dan projek awal. Jangan tunggu saat akhir untuk elak kerja tergesa-gesa.</div></div>
+        <div class="tip-item"><i class="ti ti-users"></i><div><strong>Kerjasama Kumpulan:</strong> Komunikasi aktif dalam kumpulan. Agihkan tugas secara adil dan bantu rakan yang memerlukan.</div></div>
+        <div class="tip-item"><i class="ti ti-bulb"></i><div><strong>Kreativiti:</strong> Berani mencuba idea baru dalam pembentangan. Gunakan pelbagai medium — video, kuiz, infografik untuk menarik perhatian.</div></div>
+        <div class="tip-item"><i class="ti ti-book"></i><div><strong>Rujukan:</strong> Gunakan sumber yang sahih — Al-Quran, Hadith, buku ilmiah, dan artikel berindeks untuk penulisan laporan.</div></div>
+        <div class="tip-item"><i class="ti ti-message-question"></i><div><strong>Tanya Segera:</strong> Jangan simpan kekeliruan. Tanya pensyarah semasa tutorial atau melalui saluran komunikasi yang ditetapkan.</div></div>
+      </div>
+      <div style="margin-top:1.5rem; background:#E1F5EE; border-radius:12px; padding:1.25rem; text-align:center; border:1px solid #5DCAA5;">
+        <p style="font-size:15px; color:#0F6E56; font-weight:600;">Semoga berjaya dan cemerlang dalam kursus ini!</p>
+        <p style="font-size:12px; color:#085041; margin-top:4px;">Kolej Matrikulasi Kejuruteraan Johor</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="nav-row">
+    <div class="nav-dots" id="dots"></div>
+    <div class="nav-btns">
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled><i class="ti ti-arrow-left"></i> Sebelum</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="changeSlide(1)">Seterusnya <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<p class="footer-note">Gunakan butang ← → atau kekunci papan kekunci untuk navigasi</p>
+
+<script>
+let cur = 0;
+const total = 6;
+const slides = document.querySelectorAll('.slide');
+const dotsEl = document.getElementById('dots');
+const counter = document.getElementById('counter');
+const prog = document.getElementById('prog');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Slaid ' + (i+1));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(total - 1, n));
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  counter.textContent = (cur + 1) + ' / ' + total;
+  prog.style.width = ((cur + 1) / total * 100) + '%';
+  prevBtn.disabled = cur === 0;
+  if (cur === total - 1) {
+    nextBtn.innerHTML = 'Selesai <i class="ti ti-check"></i>';
+    nextBtn.disabled = true;
+  } else {
+    nextBtn.innerHTML = 'Seterusnya <i class="ti ti-arrow-right"></i>';
+    nextBtn.disabled = false;
+  }
+}
+
+function changeSlide(dir) { goTo(cur + dir); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') changeSlide(1);
+  if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+</script>
+</body>
+</html>
